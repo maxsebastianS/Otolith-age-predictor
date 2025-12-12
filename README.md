@@ -1,6 +1,6 @@
 
 ## Overview
-This repository hosts a hybrid computer vision pipeline for automating the analysis of fish otoliths (ear stones) from the Baltic Sea. The system uses a two-stage approach:
+This repository hosts a hybrid computer vision pipeline for automating the analysis of Baltic Herring otoliths (ear stones) from the Baltic Sea. The system uses a two-stage approach:
 1.  **Detection:** A **YOLOv8** model detects and crops the otolith from the raw input image.
 2.  **Analysis:** An **EfficientNetV2 Ensemble** estimates the age of the fish from the cropped otolith.
 
