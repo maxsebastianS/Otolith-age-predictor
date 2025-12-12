@@ -1,0 +1,9 @@
+torch
+torchvision
+ultralytics
+opencv-python
+pandas
+openpyxl
+tqdm
+Pillow
+numpy
