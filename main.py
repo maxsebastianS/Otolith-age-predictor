@@ -97,25 +97,25 @@ def main():
 
     # 5. Main Loop
     with open(csv_file, "w") as f:
-        f.write("Filename,Predicted_Age,Detection_Source\n")
+        f.write("Filename,Predicted_Age,Predicted_Age_Year,Detection_Source\n")
 
         for i, img_path in enumerate(images):
             print(f"[{i+1}/{len(images)}] Processing: {img_path.name}")
-            
+
             box, winning_model = detector.detect_best_box(str(img_path))
-            
+
             if box is None:
                 print("      > No otolith detected. Skipping.")
                 continue
-            
+
             final_crop = None
-            
+
             if human_verification:
                 result = human_verify_crop(img_path, box)
                 if isinstance(result, str) and result == "QUIT":
                     print("\n[STOP] User pressed ESC. Exiting...")
                     sys.exit(0)
-                
+
                 final_crop = result
                 if final_crop is None:
                     print("      > Skipped by user.")
@@ -133,12 +133,14 @@ def main():
             # Predict
             raw_age = age_model.predict_age(final_crop)
             age = round(raw_age, 2)
-            
+            age_year = int(round(age))
+
             print(f"      > Predicted Age: {age}")
 
             # Write to CSV (Temp)
-            f.write(f"{img_path.name},{age},{winning_model}\n")
+            f.write(f"{img_path.name},{age},{age_year},{winning_model}\n")
             f.flush()
+
 
     # 6. Finalize (Excel + Cleanup)
     print("\n   > Generating Excel file...")
